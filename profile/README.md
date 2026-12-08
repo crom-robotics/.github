@@ -14,6 +14,14 @@
   <img src="https://img.shields.io/badge/ROS%202-Rolling-22314E?logo=ros&logoColor=white" alt="ROS 2 Rolling">
   <img src="https://img.shields.io/badge/core-Rust-CE422B?logo=rust&logoColor=white" alt="Core written in Rust">
   <img src="https://img.shields.io/badge/API-Rust%20%7C%20C%2B%2B%20%7C%20Python%20%7C%20Ada%20%7C%20C-CE422B" alt="Rust, C++, Python, Ada and C APIs">
+  <a href="https://crom-robotics.github.io"><img src="https://img.shields.io/badge/web-crom--robotics.github.io-E5701D" alt="Website: crom-robotics.github.io"></a>
+</p>
+
+<p align="center">
+  <b>🌐 <a href="https://crom-robotics.github.io">crom-robotics.github.io</a></b> ·
+  <a href="https://crom-robotics.github.io/latest/getting_started/index.html">Get started</a> ·
+  <a href="https://crom-robotics.github.io/latest/book/index.html">The Book of CROM</a> ·
+  <a href="https://crom-robotics.github.io/latest/api/index.html">API</a>
 </p>
 
 <img src="https://raw.githubusercontent.com/crom-robotics/.github/main/profile/media/crom_mascot.png" alt="The CROM mascot" width="250" align="right">
@@ -41,6 +49,11 @@ and it is meant to grow next to the ROS 2 software you already have, not instead
   reads the latest one. The same model in Rust, C++, Python and Ada.
 - **Cycles with a contract**: steps at a fixed rate on a consistent picture of the inputs,
   with freshness contracts, real-time scheduling and execution traces.
+- **Components in a fixed order**: sequences where data crosses a whole chain in one cycle,
+  each stage at its own rate, and groups of components that start all or none and stop
+  always, never in the middle of a step.
+- **One clock for the whole system**: the system's, a simulator's (followed by itself while
+  `/clock` is published) or a recording's, and replays that are the same bit by bit.
 - **Services and actions that are easy to use**, parameters with a type and limits, a
   life cycle for every component, and TF with lookups that never wait.
 - **Part of the ROS 2 graph**: topics, services, actions, parameters, lifecycle and TF
@@ -56,19 +69,31 @@ and it is meant to grow next to the ROS 2 software you already have, not instead
 
 | Repository | Description | CI |
 |------------|-------------|----|
-| [**CROM**](https://github.com/crom-robotics/CROM) | The middleware: the Rust core, the `cromd` daemon, the `crom` command, the C++, Python, Ada and C APIs, examples and documentation. | [![CI](https://github.com/crom-robotics/CROM/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/crom-robotics/CROM/actions/workflows/ci.yml) |
+| [**CROM**](https://github.com/crom-robotics/CROM) | The middleware: the Rust core, the `cromd` daemon, the `crom` command, and the C++, Python, Ada and C APIs. | [![CI](https://github.com/crom-robotics/CROM/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/crom-robotics/CROM/actions/workflows/ci.yml) |
+| [**crom_examples**](https://github.com/crom-robotics/crom_examples) | Small components in every language, talking to each other and to ROS 2 nodes: the examples of the Book. | [![CI](https://github.com/crom-robotics/crom_examples/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/crom-robotics/crom_examples/actions/workflows/ci.yml) |
+| [**crom-robotics.github.io**](https://github.com/crom-robotics/crom-robotics.github.io) | The website: [crom-robotics.github.io](https://crom-robotics.github.io). | [![Publish](https://github.com/crom-robotics/crom-robotics.github.io/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/crom-robotics/crom-robotics.github.io/actions/workflows/publish.yml) |
+| [**EasyNavigation**](https://github.com/crom-robotics/EasyNavigation/tree/crom) and [**easynav_plugins**](https://github.com/crom-robotics/easynav_plugins/tree/crom) | [EasyNav](https://easynavigation.github.io), a complete navigation stack, running on CROM (branch `crom`): the proof that CROM is meant for real robots. | |
 
 ---
 
 ## 🚀 Getting started
 
+In a ROS 2 Rolling workspace:
+
 ```bash
-git clone https://github.com/crom-robotics/CROM.git && cd CROM
+mkdir -p crom_ws/src && cd crom_ws
+git clone https://github.com/crom-robotics/CROM.git src/CROM
+git clone https://github.com/crom-robotics/crom_examples.git src/crom_examples
+rosdep install --from-paths src --ignore-src -y
+colcon build --symlink-install && source install/setup.bash
+ros2 run crom_examples talker
 ```
 
-Then follow the [tutorial](https://github.com/crom-robotics/CROM/blob/main/docs/getting-started.md):
-two components talking through shared memory, joining the ROS 2 graph, cycles, services,
-actions, parameters, TF and recordings, step by step.
+Then follow [**Get started**](https://crom-robotics.github.io/latest/getting_started/index.html)
+and [**The Book of CROM**](https://crom-robotics.github.io/latest/book/index.html): two
+components talking through shared memory, joining the ROS 2 graph, cycles and contracts,
+sequences, life cycles, parameters, services, actions, TF, time, real time, the tools — and
+a whole navigation stack on CROM.
 
 ---
 
